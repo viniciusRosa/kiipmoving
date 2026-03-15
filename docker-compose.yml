@@ -1,0 +1,37 @@
+
+services:
+  postgres:
+    image: postgres:latest
+    container_name: kiipmoving-db
+    environment:
+      POSTGRES_USER: admin
+      POSTGRES_PASSWORD: password123
+      POSTGRES_DB: kiipmoving
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql
+    networks:
+      - kiipmoving-network
+
+  # app:
+  #   build:
+  #     context: .
+  #     dockerfile: Dockerfile
+  #   container_name: kiipmoving-api
+  #   ports:
+  #     - "3001:3001"
+  #   environment:
+  #     DATABASE_URL: postgresql://admin:password123@postgres:5432/kiipmoving
+  #     PORT: 3001
+  #   depends_on:
+  #     - postgres
+  #   networks:
+  #     - kiipmoving-network
+
+volumes:
+  postgres_data:
+
+networks:
+  kiipmoving-network:
+    driver: bridge

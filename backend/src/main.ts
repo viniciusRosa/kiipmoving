@@ -9,6 +9,13 @@ import { AllExceptionsFilter } from './infrastructure/http/filters/all-exception
 async function bootstrap() {
   const app = await NestFactory.create(AppModule);
 
+  // Habilitar CORS
+  app.enableCors({
+    origin: 'http://localhost:3000', // URL do frontend
+    methods: 'GET,HEAD,PUT,PATCH,POST,DELETE,OPTIONS',
+    credentials: true,
+  });
+
   // Validação global
   app.useGlobalPipes(
     new ValidationPipe({
