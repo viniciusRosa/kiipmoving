@@ -56,8 +56,8 @@ export function EditTaskModal({ isOpen, onClose, onSuccess, task }: EditTaskModa
             onClick={onDelete}
             disabled={isSubmitting || isMutating}
           >
-            <span className="material-symbols-outlined mr-2">delete</span>
-            Excluir
+            <span className="material-symbols-outlined mr-2">Excluir</span>
+            
           </Button>
           <div className="flex gap-3">
             <Button variant="ghost" onClick={onClose} disabled={isSubmitting || isMutating}>

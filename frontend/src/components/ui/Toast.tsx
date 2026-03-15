@@ -1,6 +1,7 @@
 'use client';
 
-import React from 'react';
+import { FiThumbsUp } from "react-icons/fi";
+import { FiThumbsDown } from "react-icons/fi";
 
 interface ToastProps {
   message: string;
@@ -19,7 +20,9 @@ export function Toast({ message, type = 'info', onClose }: ToastProps) {
     <div className={`${bgColor} text-white px-4 py-3 rounded-lg shadow-lg flex items-center justify-between min-w-[300px] pointer-events-auto animate-in slide-in-from-right-5 fade-in duration-300`}>
       <div className="flex items-center gap-3">
         <span className="material-symbols-outlined">
-          {type === 'error' ? 'error' : type === 'success' ? 'check_circle' : 'info'}
+          {type === 'error' ? <FiThumbsDown />
+         : type === 'success' ? <FiThumbsUp />
+         : <FiThumbsUp />}
         </span>
         <span className="text-sm font-medium">{message}</span>
       </div>

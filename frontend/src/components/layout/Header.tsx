@@ -1,4 +1,5 @@
 import { Button } from '@/components/ui/Button';
+import { FiUser } from "react-icons/fi";
 
 interface HeaderProps {
   onNewTask?: () => void;
@@ -27,7 +28,7 @@ export const Header = ({ onNewTask }: HeaderProps) => {
             </Button>
             <div className="h-9 w-9 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 overflow-hidden flex items-center justify-center">
               <span className="material-symbols-outlined text-slate-500 dark:text-slate-400">
-                person
+                <FiUser />
               </span>
             </div>
           </div>

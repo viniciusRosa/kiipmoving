@@ -14,20 +14,37 @@ services:
     networks:
       - kiipmoving-network
 
-  # app:
-  #   build:
-  #     context: .
-  #     dockerfile: Dockerfile
-  #   container_name: kiipmoving-api
-  #   ports:
-  #     - "3001:3001"
-  #   environment:
-  #     DATABASE_URL: postgresql://admin:password123@postgres:5432/kiipmoving
-  #     PORT: 3001
-  #   depends_on:
-  #     - postgres
-  #   networks:
-  #     - kiipmoving-network
+  backend:
+    build:
+      context: ./backend
+      dockerfile: Dockerfile
+    container_name: kiipmoving-backend
+    restart: always
+    ports:
+      - "3001:3001"
+    environment:
+      DATABASE_URL: postgresql://admin:password123@postgres:5432/kiipmoving
+      PORT: 3001
+    depends_on:
+      - postgres
+    networks:
+      - kiipmoving-network
+
+  frontend:
+    build:
+      context: ./frontend
+      dockerfile: Dockerfile
+    container_name: kiipmoving-frontend
+    restart: always
+    ports:
+      - "3000:3000"
+    environment:
+      NEXT_PUBLIC_API_URL: http://localhost:3001
+      API_URL: http://backend:3001
+    depends_on:
+      - backend
+    networks:
+      - kiipmoving-network
 
 volumes:
   postgres_data:
