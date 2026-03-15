@@ -4,12 +4,11 @@ import { twMerge } from 'tailwind-merge';
 export interface SelectProps extends ComponentProps<'select'> {
   label?: string;
   error?: string;
-  icon?: string;
   options: { label: string; value: string }[];
 }
 
 export const Select = forwardRef<HTMLSelectElement, SelectProps>(
-  ({ className, label, error, icon = 'expand_more', options, id, ...props }, ref) => {
+  ({ className, label, error, options, id, ...props }, ref) => {
     return (
       <div className="space-y-1.5 w-full">
         {label && (
@@ -36,9 +35,6 @@ export const Select = forwardRef<HTMLSelectElement, SelectProps>(
               </option>
             ))}
           </select>
-          <span className="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 pointer-events-none">
-            {icon}
-          </span>
         </div>
         {error && <p className="text-xs text-red-500 ml-1 mt-1">{error}</p>}
       </div>

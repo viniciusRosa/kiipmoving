@@ -1,8 +1,12 @@
 'use client';
 
+import { useState } from 'react';
 import { Header } from '@/components/layout/Header';
 import { Button } from '@/components/ui/Button';
 import { useTasks } from '@/hooks/useTasks';
+import { CreateTaskModal } from '@/components/forms/CreateTaskModal';
+import { EditTaskModal } from '@/components/forms/EditTaskModal';
+import { Task } from '@/types';
 
 export default function DashboardPage() {
   const { 
@@ -10,12 +14,16 @@ export default function DashboardPage() {
     tasksByStatus, 
     isLoading, 
     filterOptions, 
-    setStatusFilter 
+    setStatusFilter,
+    refreshTasks
   } = useTasks();
+
+  const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
+  const [editingTask, setEditingTask] = useState<Task | null>(null);
 
   return (
     <>
-      <Header />
+      <Header onNewTask={() => setIsCreateModalOpen(true)} />
       
       <main className="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8">
         <div className="flex flex-col md:flex-row gap-8">
@@ -82,10 +90,14 @@ export default function DashboardPage() {
             ) : filteredTasks.length > 0 ? (
               <div className="space-y-4">
                 {filteredTasks.map(task => (
-                  <div key={task.id} className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row gap-4 hover:shadow-sm transition-shadow">
+                  <div 
+                    key={task.id} 
+                    onClick={() => setEditingTask(task)}
+                    className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl p-4 flex flex-col sm:flex-row gap-4 hover:shadow-sm transition-shadow cursor-pointer group"
+                  >
                     <div className="flex-1">
                       <div className="flex items-start justify-between gap-2">
-                        <h4 className="font-semibold text-slate-900 dark:text-slate-100">{task.title}</h4>
+                        <h4 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">{task.title}</h4>
                         <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${
                           task.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
                           task.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
@@ -115,13 +127,28 @@ export default function DashboardPage() {
                 <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mx-auto mt-1">
                   Tente ajustar seus filtros ou crie uma nova tarefa para começar.
                 </p>
-                <Button className="mt-6">Criar Tarefa</Button>
+                <Button className="mt-6" onClick={() => setIsCreateModalOpen(true)}>Criar Tarefa</Button>
               </div>
             )}
           </section>
 
         </div>
       </main>
+
+      <CreateTaskModal 
+        isOpen={isCreateModalOpen} 
+        onClose={() => setIsCreateModalOpen(false)} 
+        onSuccess={refreshTasks}
+      />
+
+      {editingTask && (
+        <EditTaskModal 
+          isOpen={!!editingTask} 
+          onClose={() => setEditingTask(null)} 
+          onSuccess={refreshTasks}
+          task={editingTask}
+        />
+      )}
     </>
   );
 }

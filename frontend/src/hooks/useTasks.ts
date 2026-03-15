@@ -1,3 +1,5 @@
+'use client';
+
 import { useState, useEffect, useCallback, useMemo } from 'react';
 import { Task, FilterOptions, TaskStatus } from '../types';
 import { taskService } from '../services/taskService';
