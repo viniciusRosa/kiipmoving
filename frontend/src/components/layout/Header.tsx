@@ -7,11 +7,11 @@ export const Header = () => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            <div className="bg-primary p-2 rounded-lg flex items-center justify-center">
+            {/* <div className="bg-primary p-2 rounded-lg flex items-center justify-center">
               <span className="material-symbols-outlined text-white text-[20px]">
                 account_tree
               </span>
-            </div>
+            </div> */}
             <h1 className="text-xl font-bold tracking-tight text-slate-800 dark:text-white font-display">
               KiipMoving
             </h1>
@@ -20,9 +20,6 @@ export const Header = () => {
           {/* Global Actions */}
           <div className="flex items-center gap-4">
             <Button className="hidden sm:flex" variant="primary">
-              <span className="material-symbols-outlined mr-2 text-[20px]">
-                add
-              </span>
               Nova Tarefa
             </Button>
             <div className="h-9 w-9 rounded-full bg-slate-200 dark:bg-slate-700 border border-slate-300 dark:border-slate-600 overflow-hidden flex items-center justify-center">
