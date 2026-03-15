@@ -11,11 +11,6 @@ export const Header = ({ onNewTask }: HeaderProps) => {
         <div className="flex justify-between items-center h-16">
           {/* Logo */}
           <div className="flex items-center gap-2">
-            {/* <div className="bg-primary p-2 rounded-lg flex items-center justify-center">
-              <span className="material-symbols-outlined text-white text-[20px]">
-                account_tree
-              </span>
-            </div> */}
             <h1 className="text-xl font-bold tracking-tight text-slate-800 dark:text-white font-display">
               KiipMoving
             </h1>

@@ -46,22 +46,22 @@ export default function DashboardPage() {
               </button>
               
               <button 
-                onClick={() => setStatusFilter('in-progress')}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg group transition-colors ${filterOptions.status === 'in-progress' ? 'text-primary bg-primary/10 dark:bg-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                onClick={() => setStatusFilter('in_progress')}
+                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg group transition-colors ${filterOptions.status === 'in_progress' ? 'text-primary bg-primary/10 dark:bg-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <span>Em Andamento</span>
-                <span className={`ml-auto px-2 py-0.5 rounded-full text-xs ${filterOptions.status === 'in-progress' ? 'bg-primary/20 text-primary' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
-                  {tasksByStatus['in-progress']}
+                <span className={`ml-auto px-2 py-0.5 rounded-full text-xs ${filterOptions.status === 'in_progress' ? 'bg-primary/20 text-primary' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                  {tasksByStatus.in_progress}
                 </span>
               </button>
               
               <button 
-                onClick={() => setStatusFilter('completed')}
-                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg group transition-colors ${filterOptions.status === 'completed' ? 'text-primary bg-primary/10 dark:bg-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
+                onClick={() => setStatusFilter('done')}
+                className={`w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg group transition-colors ${filterOptions.status === 'done' ? 'text-primary bg-primary/10 dark:bg-primary/20' : 'text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800'}`}
               >
                 <span>Concluídas</span>
-                <span className={`ml-auto px-2 py-0.5 rounded-full text-xs ${filterOptions.status === 'completed' ? 'bg-primary/20 text-primary' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
-                  {tasksByStatus.completed}
+                <span className={`ml-auto px-2 py-0.5 rounded-full text-xs ${filterOptions.status === 'done' ? 'bg-primary/20 text-primary' : 'bg-slate-100 dark:bg-slate-800 text-slate-500'}`}>
+                  {tasksByStatus.done}
                 </span>
               </button>
             </nav>
@@ -99,16 +99,20 @@ export default function DashboardPage() {
                       <div className="flex items-start justify-between gap-2">
                         <h4 className="font-semibold text-slate-900 dark:text-slate-100 group-hover:text-primary transition-colors">{task.title}</h4>
                         <span className={`text-xs px-2 py-1 rounded-full whitespace-nowrap ${
-                          task.status === 'completed' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
-                          task.status === 'in-progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
+                          task.status === 'done' ? 'bg-green-100 text-green-800 dark:bg-green-900/30 dark:text-green-400' :
+                          task.status === 'in_progress' ? 'bg-blue-100 text-blue-800 dark:bg-blue-900/30 dark:text-blue-400' :
                           'bg-slate-100 text-slate-800 dark:bg-slate-800 dark:text-slate-400'
                         }`}>
-                          {task.status === 'completed' ? 'Concluída' : task.status === 'in-progress' ? 'Em Andamento' : 'Pendente'}
+                          {task.status === 'done' ? 'Concluída' : task.status === 'in_progress' ? 'Em Andamento' : 'Pendente'}
                         </span>
                       </div>
                       <p className="mt-1 text-sm text-slate-500 dark:text-slate-400 line-clamp-2">
                         {task.description}
                       </p>
+                      <div className="mt-3 flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
+                        <span className="material-symbols-outlined text-[16px]">person</span>
+                        <span>{task.assignee}</span>
+                      </div>
                     </div>
                   </div>
                 ))}
@@ -116,18 +120,13 @@ export default function DashboardPage() {
             ) : (
               /* Empty State */
               <div className="flex flex-col items-center justify-center py-20 bg-white dark:bg-slate-900 border border-dashed border-slate-300 dark:border-slate-700 rounded-xl text-center">
-                <div className="bg-slate-50 dark:bg-slate-800 p-4 rounded-full mb-4">
-                  <span className="material-symbols-outlined text-slate-300 dark:text-slate-600 text-[48px]">
-                    task
-                  </span>
-                </div>
                 <h3 className="text-lg font-semibold text-slate-700 dark:text-slate-200">
                   Nenhuma tarefa encontrada
                 </h3>
                 <p className="text-sm text-slate-500 dark:text-slate-400 max-w-xs mx-auto mt-1">
-                  Tente ajustar seus filtros ou crie uma nova tarefa para começar.
+                  Crie uma nova tarefa para começar.
                 </p>
-                <Button className="mt-6" onClick={() => setIsCreateModalOpen(true)}>Criar Tarefa</Button>
+                <Button className="mt-6" onClick={() => setIsCreateModalOpen(true)}>Nova Tarefa</Button>
               </div>
             )}
           </section>

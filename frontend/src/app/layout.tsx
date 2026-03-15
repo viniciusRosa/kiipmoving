@@ -17,6 +17,8 @@ export const metadata: Metadata = {
   description: 'Gerenciador de Tarefas com Times (MVP)',
 };
 
+import { NotificationProvider } from '@/context/NotificationContext';
+
 export default function RootLayout({
   children,
 }: Readonly<{
@@ -25,7 +27,9 @@ export default function RootLayout({
   return (
     <html lang="pt-br" className="light">
       <body className={`${inter.variable} ${publicSans.variable} antialiased`}>
-        {children}
+        <NotificationProvider>
+          {children}
+        </NotificationProvider>
       </body>
     </html>
   );

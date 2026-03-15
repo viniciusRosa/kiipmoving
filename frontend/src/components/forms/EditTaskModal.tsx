@@ -28,8 +28,9 @@ export function EditTaskModal({ isOpen, onClose, onSuccess, task }: EditTaskModa
   const { register, handleSubmit, errors, isSubmitting } = useTaskForm({
     defaultValues: {
       title: task.title,
-      description: task.description,
+      description: task.description || '',
       status: task.status,
+      assignee: task.assignee,
     },
     onSubmit: async (data) => {
       await handleUpdateTask(task.id, data);
@@ -55,8 +56,8 @@ export function EditTaskModal({ isOpen, onClose, onSuccess, task }: EditTaskModa
             onClick={onDelete}
             disabled={isSubmitting || isMutating}
           >
-            <span className="material-symbols-outlined mr-2">Excluir</span>
-            
+            <span className="material-symbols-outlined mr-2">delete</span>
+            Excluir
           </Button>
           <div className="flex gap-3">
             <Button variant="ghost" onClick={onClose} disabled={isSubmitting || isMutating}>
@@ -70,41 +71,38 @@ export function EditTaskModal({ isOpen, onClose, onSuccess, task }: EditTaskModa
       }
     >
       <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            Título
-          </label>
+        <Input 
+          label="Título"
+          {...register('title')} 
+          placeholder="Ex: Refaturar banco de dados" 
+          error={errors.title?.message}
+        />
+
+        <Textarea 
+          label="Descrição"
+          {...register('description')} 
+          placeholder="Descreva o que precisa ser feito..." 
+          rows={4}
+          error={errors.description?.message}
+        />
+
+        <div className="grid grid-cols-2 gap-4 items-end">
           <Input 
-            {...register('title')} 
-            placeholder="Ex: Refaturar banco de dados" 
-            error={errors.title?.message}
+            label="Responsável"
+            {...register('assignee')} 
+            placeholder="Ex: João Silva" 
+            error={errors.assignee?.message}
+            autoComplete="off"
           />
-        </div>
-
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            Descrição
-          </label>
-          <Textarea 
-            {...register('description')} 
-            placeholder="Descreva o que precisa ser feito..." 
-            rows={4}
-            error={errors.description?.message}
+          <Select 
+            label="Status"
+            {...register('status')} 
+            options={[
+              { label: 'Pendente', value: 'pending' },
+              { label: 'Em Andamento', value: 'in_progress' },
+              { label: 'Concluída', value: 'done' },
+            ]}
           />
-        </div>
-
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <Select 
-              label="Status"
-              {...register('status')} 
-              options={[
-                { label: 'Pendente', value: 'pending' },
-                { label: 'Em Andamento', value: 'in-progress' },
-                { label: 'Concluída', value: 'completed' },
-              ]}
-            />
-          </div>
         </div>
       </form>
     </Modal>

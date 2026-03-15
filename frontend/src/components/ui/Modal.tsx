@@ -55,12 +55,6 @@ export function Modal({ isOpen, onClose, title, children, footer }: ModalProps) 
           <h3 className="text-xl font-bold text-slate-900 dark:text-white" id="modal-title">
             {title}
           </h3>
-          <button 
-            onClick={onClose}
-            className="text-slate-400 hover:text-slate-600 dark:hover:text-slate-200 transition-colors"
-          >
-            <span className="material-symbols-outlined">Fechar</span>
-          </button>
         </div>
 
         <div className="p-6">

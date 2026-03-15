@@ -1,4 +1,4 @@
-export type TaskStatus = 'pending' | 'in-progress' | 'completed';
+export type TaskStatus = 'pending' | 'in_progress' | 'done';
 
 export interface User {
   id: string;
@@ -10,12 +10,10 @@ export interface User {
 export interface Task {
   id: string;
   title: string;
-  description: string;
+  description: string | null;
   status: TaskStatus;
-  assignee?: User;
-  deadline?: string;
+  assignee: string;
   createdAt: string;
-  updatedAt: string;
 }
 
 export interface FilterOptions {

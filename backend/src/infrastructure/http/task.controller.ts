@@ -22,9 +22,11 @@ import {
 import { CreateTaskUseCase } from '../../domain/use-cases/create-task.use-case';
 import { ListTasksUseCase } from '../../domain/use-cases/list-tasks.use-case';
 import { UpdateTaskStatusUseCase } from '../../domain/use-cases/update-task-status.use-case';
+import { UpdateTaskUseCase } from '../../domain/use-cases/update-task.use-case';
 import { DeleteTaskUseCase } from '../../domain/use-cases/delete-task.use-case';
 import { CreateTaskDto } from '../../application/dtos/create-task.dto';
 import { UpdateTaskStatusDto } from '../../application/dtos/update-task-status.dto';
+import { UpdateTaskDto } from '../../application/dtos/update-task.dto';
 import { Task, TaskStatus } from '../../domain/entities/task.entity';
 
 @ApiTags('tasks')
@@ -34,6 +36,7 @@ export class TaskController {
     private readonly createTaskUseCase: CreateTaskUseCase,
     private readonly listTasksUseCase: ListTasksUseCase,
     private readonly updateTaskStatusUseCase: UpdateTaskStatusUseCase,
+    private readonly updateTaskUseCase: UpdateTaskUseCase,
     private readonly deleteTaskUseCase: DeleteTaskUseCase,
   ) {}
 
@@ -93,6 +96,27 @@ export class TaskController {
     }
   }
 
+  @Patch(':id')
+  @ApiOperation({ summary: 'Atualizar uma tarefa' })
+  @ApiParam({ name: 'id', description: 'ID da tarefa' })
+  @ApiResponse({
+    status: 200,
+    description: 'Tarefa atualizada com sucesso.',
+    type: Task,
+  })
+  @ApiResponse({ status: 404, description: 'Tarefa não encontrada.' })
+  async update(@Param('id') id: string, @Body() updateTaskDto: UpdateTaskDto) {
+    try {
+      return await this.updateTaskUseCase.execute(id, updateTaskDto);
+    } catch (error) {
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      if (message === 'Task not found') {
+        throw new NotFoundException(message);
+      }
+      throw new BadRequestException(message);
+    }
+  }
+
   @Delete(':id')
   @HttpCode(HttpStatus.NO_CONTENT)
   @ApiOperation({ summary: 'Deletar uma tarefa' })
@@ -103,8 +127,9 @@ export class TaskController {
     try {
       await this.deleteTaskUseCase.execute(id);
     } catch (error) {
-      if (error.message === 'Task not found') {
-        throw new NotFoundException(error.message);
+      const message = error instanceof Error ? error.message : 'Unknown error';
+      if (message === 'Task not found') {
+        throw new NotFoundException(message);
       }
       throw error;
     }

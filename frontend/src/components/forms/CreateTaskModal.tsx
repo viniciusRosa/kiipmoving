@@ -16,7 +16,7 @@ interface CreateTaskModalProps {
 }
 
 export function CreateTaskModal({ isOpen, onClose, onSuccess }: CreateTaskModalProps) {
-  const { handleCreateTask } = useTaskMutations({
+  const { handleCreateTask, isMutating } = useTaskMutations({
     onSuccess: () => {
       onSuccess();
       onClose();
@@ -36,52 +36,38 @@ export function CreateTaskModal({ isOpen, onClose, onSuccess }: CreateTaskModalP
       title="Nova Tarefa"
       footer={
         <>
-          <Button variant="ghost" onClick={onClose} disabled={isSubmitting}>
+          <Button variant="ghost" onClick={onClose} disabled={isSubmitting || isMutating}>
             Cancelar
           </Button>
-          <Button onClick={handleSubmit} isLoading={isSubmitting}>
+          <Button onClick={handleSubmit} isLoading={isSubmitting || isMutating}>
             Criar Tarefa
           </Button>
         </>
       }
     >
       <form className="space-y-4" onSubmit={(e) => e.preventDefault()}>
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            Título
-          </label>
-          <Input 
-            {...register('title')} 
-            placeholder="Ex: Refaturar banco de dados" 
-            error={errors.title?.message}
-          />
-        </div>
+        <Input 
+          label="Título"
+          {...register('title')} 
+          placeholder="Ex: Refaturar banco de dados" 
+          error={errors.title?.message}
+        />
 
-        <div className="space-y-1">
-          <label className="text-sm font-medium text-slate-700 dark:text-slate-300">
-            Descrição
-          </label>
-          <Textarea 
-            {...register('description')} 
-            placeholder="Descreva o que precisa ser feito..." 
-            rows={4}
-            error={errors.description?.message}
-          />
-        </div>
+        <Textarea 
+          label="Descrição"
+          {...register('description')} 
+          placeholder="Descreva o que precisa ser feito..." 
+          rows={4}
+          error={errors.description?.message}
+        />
 
-        <div className="grid grid-cols-2 gap-4">
-          <div className="space-y-1">
-            <Select 
-              label="Status"
-              {...register('status')} 
-              options={[
-                { label: 'Pendente', value: 'pending' },
-                { label: 'Em Andamento', value: 'in-progress' },
-                { label: 'Concluída', value: 'completed' },
-              ]}
-            />
-          </div>
-        </div>
+        <Input 
+          label="Responsável"
+          {...register('assignee')} 
+          placeholder="Ex: João Silva" 
+          error={errors.assignee?.message}
+          autoComplete="off"
+        />
       </form>
     </Modal>
   );

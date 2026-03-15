@@ -6,9 +6,9 @@ import * as z from 'zod';
 
 const taskSchema = z.object({
   title: z.string().min(3, 'O título deve ter pelo menos 3 caracteres').max(100, 'Título muito longo'),
-  description: z.string().min(5, 'A descrição deve ter pelo menos 5 caracteres').max(500, 'Descrição muito longa'),
-  status: z.enum(['pending', 'in-progress', 'completed'] as const),
-  assigneeId: z.string().optional(),
+  description: z.string().min(5, 'A descrição deve ter pelo menos 5 caracteres').max(500, 'Descrição muito longa').nullable(),
+  status: z.enum(['pending', 'in_progress', 'done'] as const).optional(),
+  assignee: z.string().min(1, 'Responsável é obrigatório'),
 });
 
 export type TaskFormData = z.infer<typeof taskSchema>;
@@ -24,7 +24,6 @@ export function useTaskForm({ defaultValues, onSubmit }: UseTaskFormProps) {
     defaultValues: {
       title: '',
       description: '',
-      status: 'pending',
       ...defaultValues,
     },
   });

@@ -15,7 +15,9 @@ export async function apiFetch<T>(endpoint: string, options: RequestInit = {}): 
 
   if (!response.ok) {
     const errorData = await response.json().catch(() => ({}));
-    throw new Error(errorData.message || 'Erro ao realizar a requisição');
+    // Tenta pegar a mensagem do backend (ExceptionFilter)
+    const message = errorData.message || 'Erro ao realizar a requisição';
+    throw new Error(typeof message === 'object' ? JSON.stringify(message) : message);
   }
 
   // Se o status for 204 (No Content), retorna vazio

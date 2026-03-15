@@ -41,7 +41,7 @@ export function useTasks(initialFilters?: FilterOptions) {
       const term = filterOptions.searchTerm.toLowerCase();
       result = result.filter(task => 
         task.title.toLowerCase().includes(term) || 
-        task.description.toLowerCase().includes(term)
+        (task.description?.toLowerCase().includes(term) ?? false)
       );
     }
 
@@ -51,12 +51,12 @@ export function useTasks(initialFilters?: FilterOptions) {
         let valA = a[filterOptions.sortBy as keyof Task];
         let valB = b[filterOptions.sortBy as keyof Task];
         
-        // Handle undefined values
-        if (valA === undefined) valA = '';
-        if (valB === undefined) valB = '';
+        // Handle undefined/null values
+        if (valA === null || valA === undefined) valA = '';
+        if (valB === null || valB === undefined) valB = '';
 
-        if (valA < valB) return filterOptions.order === 'desc' ? 1 : -1;
-        if (valA > valB) return filterOptions.order === 'desc' ? -1 : 1;
+        if (valA! < valB!) return filterOptions.order === 'desc' ? 1 : -1;
+        if (valA! > valB!) return filterOptions.order === 'desc' ? -1 : 1;
         return 0;
       });
     }
@@ -68,8 +68,8 @@ export function useTasks(initialFilters?: FilterOptions) {
     return {
       all: tasks.length,
       pending: tasks.filter(t => t.status === 'pending').length,
-      'in-progress': tasks.filter(t => t.status === 'in-progress').length,
-      completed: tasks.filter(t => t.status === 'completed').length,
+      in_progress: tasks.filter(t => t.status === 'in_progress').length,
+      done: tasks.filter(t => t.status === 'done').length,
     };
   }, [tasks]);
 
