@@ -35,7 +35,8 @@ A maneira mais rápida de rodar o ecossistema completo (Frontend, Backend e Banc
 1. **Subir o ambiente**:
 
    ```bash
-   docker compose up --build -d
+   docker compose build --no-cache
+   docker compose up
    ```
 
 2. **Verificar os containers**:
