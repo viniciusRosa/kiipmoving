@@ -110,7 +110,6 @@ export default function DashboardPage() {
                         {task.description}
                       </p>
                       <div className="mt-3 flex items-center gap-2 text-xs text-slate-400 dark:text-slate-500">
-                        <span className="material-symbols-outlined text-[16px]">person</span>
                         <span>{task.assignee}</span>
                       </div>
                     </div>
